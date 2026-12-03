@@ -1,4 +1,4 @@
-# ☆ sys-clk
+# ☆ sys-clk-overlay
 
 [![platform](https://img.shields.io/badge/platform-Switch-898c8c?logo=C++.svg)](https://gbatemp.net/forums/nintendo-switch.283/?prefix_id=44)
 [![language](https://img.shields.io/badge/language-C++-ba1632?logo=C++.svg)](https://github.com/topics/cpp)
@@ -156,7 +156,7 @@ sdmc:/
 │               └── boot2.flag          ← starts it at boot
 ├── switch/
 │   └── .overlays/
-│       └── sys-clk-overlay.ovl         ← sys-clk overlay
+│       └── sys-clk-overlay.ovl         ← sys-clk-overlay
 └── config/
     └── sys-clk/
         ├── config.ini                  ← profiles and settings
@@ -215,6 +215,6 @@ Contributions are welcome. Open an [issue](https://github.com/ppkantorski/sys-cl
 
 ## License
 
-This overlay is licensed under the [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+sys-clk-overlay is licensed under the [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
 
 The official sys-clk sources in `sysmodule/`, `manager/` and `common/` keep their [BEER-WARE License](LICENSE) (Revision 42).
