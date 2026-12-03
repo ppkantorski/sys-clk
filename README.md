@@ -217,6 +217,6 @@ Contributions are welcome. Open an [issue](https://github.com/ppkantorski/sys-cl
 
 ## License
 
-sys-clk-overlay is licensed under the [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+**sys-clk-overlay** is licensed under the [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
 
 The official sys-clk sources in `sysmodule/`, `manager/` and `common/` keep their [BEER-WARE License](LICENSE) (Revision 42).
