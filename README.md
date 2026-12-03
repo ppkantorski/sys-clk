@@ -1,50 +1,94 @@
-# sys-clk (libultrahand build)
+# ☆ sys-clk Overlay
 
-Switch sysmodule allowing you to set cpu/gpu/mem clocks according to the running application and docked state.
+[![platform](https://img.shields.io/badge/platform-Switch-898c8c?logo=C++.svg)](https://gbatemp.net/forums/nintendo-switch.283/?prefix_id=44)
+[![language](https://img.shields.io/badge/language-C++-ba1632?logo=C++.svg)](https://github.com/topics/cpp)
+[![GPLv2 License](https://img.shields.io/badge/license-GPLv2-189c11.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html)
+[![Latest Version](https://img.shields.io/github/v/release/ppkantorski/sys-clk?label=latest&color=blue)](https://github.com/ppkantorski/sys-clk/releases/latest)
+[![GitHub Downloads](https://img.shields.io/github/downloads/ppkantorski/sys-clk/total?color=6f42c1)](https://github.com/ppkantorski/sys-clk/releases)
+[![GitHub issues](https://img.shields.io/github/issues/ppkantorski/sys-clk?color=222222)](https://github.com/ppkantorski/sys-clk/issues)
+[![GitHub stars](https://img.shields.io/github/stars/ppkantorski/sys-clk)](https://github.com/ppkantorski/sys-clk/stargazers)
+
+**sys-clk Overlay** is the overlay for the [sys-clk](https://github.com/retronx-team/sys-clk) sysmodule on the Nintendo Switch, built on [libultrahand](https://github.com/ppkantorski/libultrahand). Open it from any game with [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) to set CPU, GPU and RAM clocks per game and per power state, live.
+
+It works with sys-clk `2.0.1` or later, and unlocks extra features with **[sys-clk-hoc](https://github.com/ppkantorski/Horizon-OC/releases/latest)**, the sys-clk build for [Horizon OC](https://github.com/Horizon-OC/Horizon-OC).
+
+### ⬇ [Download the latest sys-clk-hoc](https://github.com/ppkantorski/Horizon-OC/releases/latest/download/sys-clk-hoc.zip)
+
+---
+
+## Features
+
+### For Users
+- Per-game clock profiles for CPU, GPU and RAM, for each power state (docked, handheld, charging, USB charger, official charger)
+- A global profile for every game, and a temporary override for the current session
+- Live status table: app ID, profile, target and real clocks, SOC / PCB / skin temperatures, and power draw (now and average)
+- Press `PLUS` (or tap the table) to switch the CPU / GPU / RAM row between target clocks and component temperatures
+- Turn sys-clk on and off from the overlay
+- Translations from `/config/sys-clk/lang/`
+- Its own theme and wallpaper (still `.rgba` or animated `.uaw`), separate from Ultrahand's
+- Safe saving: `config.ini` is written to a temporary file and swapped in, so sys-clk never reads a half-written file
+- Reconnects on its own when opened while sys-clk is still starting
+
+### With sys-clk-hoc (HOC mode)
+- CPU and GPU governors: per game, globally or as a temporary override
+- CPU and GPU governor minimum frequencies
+- GPU Vmin offset (`-100` to `+20 mV`)
+- Settings for uncapped clocks, the boost GPU override, ReverseNX sync and GPU DVFS
+
+HOC mode turns on by itself when sys-clk-hoc is running.
+
+---
 
 ## Installation
 
-The following instructions assumes you have a Nintendo Switch running Atmosphère, updated to at least the latest stable version.
-Copy the `atmosphere`, and `switch` folders at the root of your sdcard, overwriting files if prompted. Also copy the `config` folder if you're not updating, to include default settings.
+### Quick Install (Recommended)
 
-**Note:** sys-clk-overlay requires to have [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) installed and running
+1. Install [Ultrahand Overlay](https://github.com/ppkantorski/Ultrahand-Overlay/releases/latest) by extracting its `sdout.zip` to the root of your SD card.
+2. Extract the latest [`sys-clk-hoc.zip`](https://github.com/ppkantorski/Horizon-OC/releases/latest/download/sys-clk-hoc.zip) to the root of your SD card.
+3. Download `sys-clk-overlay.ovl` from the [latest release](https://github.com/ppkantorski/sys-clk/releases/latest) and put it in `/switch/.overlays/`.
+4. Reboot, then open sys-clk from Ultrahand.
 
-## Relevant files
+**Side-note:** sys-clk-hoc runs on its own. Pair it with `hoc.kip` from [Horizon OC](https://github.com/Horizon-OC/Horizon-OC/releases/latest) for RAM overclocking, undervolting and the voltage features.
 
-* Config file allows one to set custom clocks per docked state and title id, described below
+### Stock sys-clk
 
-	`/config/sys-clk/config.ini`
+The overlay also works with the original [sys-clk](https://github.com/retronx-team/sys-clk/releases/latest) `2.0.1` or later. Install that sysmodule instead of sys-clk-hoc in step 2. The HOC features stay hidden.
 
-* Log file where the logs are written if enabled
+> **Note:** The `sysmodule/` and `manager/` folders in this repository are the original sys-clk sources, kept for reference. They are not rebuilt or released here. For the sysmodule, use sys-clk-hoc or the original sys-clk.
 
-	`/config/sys-clk/log.txt`
+---
 
-* Log flag file enables log writing if file exists
+## Navigation
 
-	`/config/sys-clk/log.flag`
+| Input | Action |
+|---|---|
+| `A` | Open the selected item, or pick a clock |
+| `B` | Go back |
+| `PLUS` | Switch the CPU / GPU / RAM row between target clocks and component temperatures |
+| Tap the status table | Same as `PLUS` |
 
-* CSV file where the title id, profile, clocks and temperatures are written if enabled
+---
 
-	`/config/sys-clk/context.csv`
+## Menu Overview
 
-* sys-clk manager app (accessible from the hbmenu)
+- **Enable:** turns sys-clk on or off
+- **Edit Profile**
+  - **Active App:** clocks (and governors, in HOC mode) for the running game, per power state
+  - **Global:** clocks for every game without its own profile
+  - **Temporary:** an override for the current session
+- **Settings:** sys-clk options, plus the governor, GPU Vmin offset and HOC options in HOC mode
 
-	`/switch/sys-clk-manager.nro`
+Clocks are picked from the list sys-clk reports, so overclocked steps show up when the sysmodule and KIP allow them. "Do not override" leaves that clock to the system.
 
-* sys-clk overlay (accessible from anywhere by invoking the [Tesla menu](https://gbatemp.net/threads/tesla-the-nintendo-switch-overlay-menu.557362/))
-
-	`/switch/.overlays/sys-clk-overlay.ovl`
-	
-* sys-clk core sysmodule
-
-	`/atmosphere/contents/00FF0000636C6BFF/exefs.nsp`
-	`/atmosphere/contents/00FF0000636C6BFF/flags/boot2.flag`
+---
 
 ## Config
 
-Presets can be customized by adding them to the ini config file located at `/config/sys-clk/config.ini`, using the following template for each app 
+Everything is stored in `/config/sys-clk/config.ini`. The overlay writes it for you, but it can also be edited by hand.
 
-```
+### Game profiles
+
+```ini
 [Application Title ID]
 docked_cpu=
 docked_gpu=
@@ -63,101 +107,111 @@ handheld_gpu=
 handheld_mem=
 ```
 
-* Replace `Application Title ID` with the title id of the game/application you're interested in customizing.
-A list of games title id can be found in the [Switchbrew wiki](https://switchbrew.org/wiki/Title_list/Games).
-* Frequencies are expressed in mhz, and will be scaled to the nearest possible values, described in the clock table below.
-* If any key is omitted, value is empty or set to 0, it will be ignored, and stock clocks will apply.
-* If charging, sys-clk will look for the frequencies in that order, picking the first found 
-	1. Charger specific config (USB or Official) `handheld_charging_usb_X` or `handheld_charging_official_X`
-	2. Non specific charging config `handheld_charging_X`
-	3. Handheld config `handheld_X`
+- Replace `Application Title ID` with the game's title ID (see the [Switchbrew wiki](https://switchbrew.org/wiki/Title_list/Games)).
+- Clocks are in MHz and are rounded to the nearest clock the sysmodule supports.
+- A missing, empty or `0` key means "Do not override", so stock clocks apply.
 
-### Example 1: Zelda BOTW
+For example, to overclock the CPU in Zelda BOTW when docked or charging, and run the RAM at docked speed in handheld:
 
-* Overclock CPU when docked or charging
-* Overclock MEM to docked clocks when handheld
-
-Leads to a smoother framerate overall (ex: in the korok forest)
-
-```
+```ini
 [01007EF00011E000]
 docked_cpu=1224
 handheld_charging_cpu=1224
 handheld_mem=1600
 ```
 
-### Example 2: Picross
+### `[values]`
 
-* Underclocks on handheld to save battery
+| Key | Description | Default |
+|:---:|---|:---:|
+| **poll_interval_ms** | How often sys-clk checks and applies profiles, in milliseconds | 300 ms |
+| **temp_log_interval_ms** | How often temperatures are logged (`0` to disable) | 0 ms |
+| **freq_log_interval_ms** | How often real clocks are logged (`0` to disable) | 0 ms |
+| **power_log_interval_ms** | How often power draw is logged (`0` to disable) | 0 ms |
+| **csv_write_interval_ms** | How often `context.csv` is written (`0` to disable) | 0 ms |
+
+In HOC mode the overlay also writes `allow_governing`, `cpu_gov_min_freq`, `gpu_gov_min_freq` and `dvfs_offset` here. See the [Horizon OC](https://github.com/Horizon-OC/Horizon-OC) docs for the other HOC keys.
+
+### `[overlay]`
+
+| Key | Description | Default |
+|:---:|---|:---:|
+| **show_component_temps** | Show component temperatures instead of target clocks in the status table (the `PLUS` toggle) | true |
+
+---
+
+## File Layout
 
 ```
-[0100BA0003EEA000]
-handheld_cpu=816
-handheld_gpu=153
-handheld_mem=800
+sdmc:/
+├── atmosphere/
+│   └── contents/
+│       └── 00FF0000636C6BFF/           ← sys-clk / sys-clk-hoc sysmodule
+│           ├── exefs.nsp
+│           ├── toolbox.json
+│           └── flags/
+│               └── boot2.flag          ← starts it at boot
+├── switch/
+│   └── .overlays/
+│       └── sys-clk-overlay.ovl         ← sys-clk Overlay
+└── config/
+    └── sys-clk/
+        ├── config.ini                  ← profiles and settings
+        ├── log.flag                    ← turns logging on
+        ├── log.txt                     ← log output
+        ├── context.csv                 ← clocks and temperatures, if enabled
+        ├── lang/
+        │   └── *.json                  ← translations
+        ├── theme.ini                   ← optional: the overlay's own theme
+        ├── wallpaper.rgba              ← optional: the overlay's own still wallpaper
+        └── wallpaper.uaw               ← optional: the overlay's own animated wallpaper
 ```
 
-### Advanced
+---
 
-The `[values]` section allows you to alter timings in sys-clk, you should not need to edit any of these unless you know what you are doing. Possible values are:
+## Building from Source
 
-| Key                     | Desc                                                                          | Default |
-|:-----------------------:|-------------------------------------------------------------------------------|:-------:|
-|**temp_log_interval_ms** | Defines how often sys-clk logs temperatures, in milliseconds (`0` to disable) | 0 ms    |
-|**freq_log_interval_ms** | Defines how often sys-clk logs real freqs, in milliseconds (`0` to disable)   | 0 ms    |
-|**power_log_interval_ms**| Defines how often sys-clk logs power usage, in milliseconds (`0` to disable)  | 0 ms    |
-|**csv_write_interval_ms**| Defines how often sys-clk writes to the CSV, in milliseconds (`0` to disable) | 0 ms    |
-|**poll_interval_ms**     | Defines how fast sys-clk checks and applies profiles, in milliseconds         | 300 ms  |
+### Prerequisites
 
+- [devkitPro](https://devkitpro.org) with `devkitA64` and `libnx`
+- `switch-curl`, `switch-zlib`, `switch-mbedtls`
 
-## Capping
+### 1. Clone
 
-To protect the battery from excessive strain, clocks requested from config may be capped before applying, depending on your current profile:
+`libultrahand` is a submodule, so clone with `--recurse-submodules`:
 
-|       | Handheld | Charging (USB) | Charging (Official) | Docked |
-|:-----:|:--------:|:--------------:|:-------------------:|:------:|
-|**MEM**| -        | -              | -                   | -      |
-|**CPU**| -        | -              | -                   | -      |
-|**GPU**| 460 MHz* | 768 MHz        | -                   | -      |
-*\* GPU handheld max for Mariko is increased to 614 MHz*
+```sh
+git clone --recurse-submodules https://github.com/ppkantorski/sys-clk
+cd sys-clk/overlay
+```
 
-## Clock table (MHz)
+### 2. Build
 
-### MEM clocks
-* 1600 → official docked, boost mode, max clock
-* 1331 → official handheld
-* 1065
-* 800
-* 665
+```sh
+export DEVKITPRO=/opt/devkitpro
+make
+```
 
-### CPU clocks
-* 1785 → max clock, boost mode
-* 1683
-* 1581
-* 1428
-* 1326
-* 1224 → sdev oc
-* 1122
-* 1020 → official docked & handheld
-* 918
-* 816
-* 714
-* 612
+The output is `out/sys-clk-overlay.ovl`.
 
-### GPU clocks
-* 921 → max clock
-* 844
-* 768 → official docked
-* 691
-* 614
-* 537
-* 460 → max handheld
-* 384 → official handheld
-* 307 → official handheld
-* 230
-* 153
-* 76 → boost mode
+---
 
-**Notes:**
-1. GPU overclock is capped at 460MHz in handheld and capped at 768MHz if charging, unless you're using the official charger.
-2. Clocks higher than 768MHz need the official charger is plugged in.
+## Contributing
+
+Contributions are welcome. Open an [issue](https://github.com/ppkantorski/sys-clk/issues/new) or send a [pull request](https://github.com/ppkantorski/sys-clk/compare).
+
+---
+
+## Credits
+
+- **[retronx-team](https://github.com/retronx-team)** ([p-sam](https://github.com/p-sam), [natinusala](https://github.com/natinusala), [m4xw](https://github.com/m4xw)): [sys-clk](https://github.com/retronx-team/sys-clk)
+- **[Horizon OC](https://github.com/Horizon-OC/Horizon-OC)** team: hoc-clk and `hoc.kip`
+- **[ppkantorski](https://github.com/ppkantorski)**: sys-clk Overlay on libultrahand, sys-clk-hoc
+
+---
+
+## License
+
+sys-clk Overlay is licensed under the [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+
+The original sys-clk sources in `sysmodule/`, `manager/` and `common/` keep their [BEER-WARE License](LICENSE) (Revision 42).
