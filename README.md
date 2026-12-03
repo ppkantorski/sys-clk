@@ -8,7 +8,7 @@
 [![GitHub issues](https://img.shields.io/github/issues/ppkantorski/sys-clk?color=222222)](https://github.com/ppkantorski/sys-clk/issues)
 [![GitHub stars](https://img.shields.io/github/stars/ppkantorski/sys-clk)](https://github.com/ppkantorski/sys-clk/stargazers)
 
-**sys-clk** is the overlay for the sys-clk sysmodule on the Nintendo Switch, rebuilt on [libultrahand](https://github.com/ppkantorski/libultrahand). Open it from any game with [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) to set CPU, GPU and RAM clocks per game and per power state, live.
+**sys-clk-overlay** is the overlay for the sys-clk sysmodule on the Nintendo Switch, rebuilt on [libultrahand](https://github.com/ppkantorski/libultrahand). Open it from any game with [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) to set CPU, GPU and RAM clocks per game and per power state, live.
 
 It works with the [official sys-clk](https://github.com/retronx-team/sys-clk), and unlocks extra features with **[sys-clk-hoc](https://github.com/ppkantorski/Horizon-OC/releases/latest)**, the sys-clk build for [Horizon OC](https://github.com/Horizon-OC/Horizon-OC).
 
@@ -209,7 +209,7 @@ Contributions are welcome. Open an [issue](https://github.com/ppkantorski/sys-cl
 
 - **[retronx-team](https://github.com/retronx-team)** ([p-sam](https://github.com/p-sam), [natinusala](https://github.com/natinusala), [m4xw](https://github.com/m4xw)): [sys-clk](https://github.com/retronx-team/sys-clk)
 - **[Horizon OC](https://github.com/Horizon-OC/Horizon-OC)** team: hoc-clk and `hoc.kip`
-- **[ppkantorski](https://github.com/ppkantorski)**: sys-clk on libultrahand, sys-clk-hoc
+- **[ppkantorski](https://github.com/ppkantorski)**: sys-clk-overlay on libultrahand, sys-clk-hoc
 
 ---
 
