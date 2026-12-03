@@ -1,4 +1,4 @@
-# ☆ sys-clk Overlay
+# ☆ sys-clk
 
 [![platform](https://img.shields.io/badge/platform-Switch-898c8c?logo=C++.svg)](https://gbatemp.net/forums/nintendo-switch.283/?prefix_id=44)
 [![language](https://img.shields.io/badge/language-C++-ba1632?logo=C++.svg)](https://github.com/topics/cpp)
@@ -8,15 +8,14 @@
 [![GitHub issues](https://img.shields.io/github/issues/ppkantorski/sys-clk?color=222222)](https://github.com/ppkantorski/sys-clk/issues)
 [![GitHub stars](https://img.shields.io/github/stars/ppkantorski/sys-clk)](https://github.com/ppkantorski/sys-clk/stargazers)
 
-**sys-clk Overlay** is the overlay for the **sys-clk** sysmodule on the Nintendo Switch, built on [libultrahand](https://github.com/ppkantorski/libultrahand). Open it from any game with [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) to set CPU, GPU and RAM clocks per game and per power state, live.
+**sys-clk** is the overlay for the sys-clk sysmodule on the Nintendo Switch, rebuilt on [libultrahand](https://github.com/ppkantorski/libultrahand). Open it from any game with [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) to set CPU, GPU and RAM clocks per game and per power state, live.
 
-It works with [official sys-clk](https://github.com/retronx-team/sys-clk), but unlocks extra features with **[sys-clk-hoc](https://github.com/ppkantorski/Horizon-OC/releases/latest)**, the sys-clk build for [Horizon OC](https://github.com/Horizon-OC/Horizon-OC).
+It works with the [official sys-clk](https://github.com/retronx-team/sys-clk), and unlocks extra features with **[sys-clk-hoc](https://github.com/ppkantorski/Horizon-OC/releases/latest)**, the sys-clk build for [Horizon OC](https://github.com/Horizon-OC/Horizon-OC).
 
 <p align="center">
   <a href="https://github.com/ppkantorski/Horizon-OC/releases/latest/download/sys-clk-hoc.zip"><img alt="Download sys-clk-hoc" src="https://img.shields.io/badge/Download-sys--clk--hoc-2ea44f?style=for-the-badge&logo=github&logoColor=white"></a>
   <a href="https://github.com/ppkantorski/Horizon-OC/releases/latest"><img alt="sys-clk-hoc latest version" src="https://img.shields.io/github/v/release/ppkantorski/Horizon-OC?style=for-the-badge&label=latest&color=blue"></a>
 </p>
-
 
 ---
 
@@ -56,9 +55,9 @@ HOC mode turns on by itself when sys-clk-hoc is running.
 
 ### Stock sys-clk
 
-The overlay also works with the original [sys-clk](https://github.com/retronx-team/sys-clk/releases/latest) `2.0.1` or later. Install that sysmodule instead of sys-clk-hoc in step 2. The HOC features stay hidden.
+The overlay also works with the official [sys-clk](https://github.com/retronx-team/sys-clk/releases/latest) `2.0.1` or later. Install that sysmodule instead of sys-clk-hoc in step 2. The HOC features stay hidden.
 
-> **Note:** The `sysmodule/` and `manager/` folders in this repository are the original sys-clk sources, kept for reference. They are not rebuilt or released here. For the sysmodule, use sys-clk-hoc or the original sys-clk.
+> **Note:** The `sysmodule/` and `manager/` folders in this repository are the official sys-clk sources, kept for reference. They are not rebuilt or released here. For the sysmodule, use sys-clk-hoc or the official sys-clk.
 
 ---
 
@@ -157,7 +156,7 @@ sdmc:/
 │               └── boot2.flag          ← starts it at boot
 ├── switch/
 │   └── .overlays/
-│       └── sys-clk-overlay.ovl         ← sys-clk Overlay
+│       └── sys-clk-overlay.ovl         ← sys-clk overlay
 └── config/
     └── sys-clk/
         ├── config.ini                  ← profiles and settings
@@ -210,12 +209,12 @@ Contributions are welcome. Open an [issue](https://github.com/ppkantorski/sys-cl
 
 - **[retronx-team](https://github.com/retronx-team)** ([p-sam](https://github.com/p-sam), [natinusala](https://github.com/natinusala), [m4xw](https://github.com/m4xw)): [sys-clk](https://github.com/retronx-team/sys-clk)
 - **[Horizon OC](https://github.com/Horizon-OC/Horizon-OC)** team: hoc-clk and `hoc.kip`
-- **[ppkantorski](https://github.com/ppkantorski)**: sys-clk Overlay on libultrahand, sys-clk-hoc
+- **[ppkantorski](https://github.com/ppkantorski)**: sys-clk on libultrahand, sys-clk-hoc
 
 ---
 
 ## License
 
-sys-clk Overlay is licensed under the [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+This overlay is licensed under the [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
 
-The original sys-clk sources in `sysmodule/`, `manager/` and `common/` keep their [BEER-WARE License](LICENSE) (Revision 42).
+The official sys-clk sources in `sysmodule/`, `manager/` and `common/` keep their [BEER-WARE License](LICENSE) (Revision 42).
