@@ -12,7 +12,7 @@
 
 It works with sys-clk `2.0.1` or later, and unlocks extra features with **[sys-clk-hoc](https://github.com/ppkantorski/Horizon-OC/releases/latest)**, the sys-clk build for [Horizon OC](https://github.com/Horizon-OC/Horizon-OC).
 
-### ⬇ [Download the latest sys-clk-hoc](https://github.com/ppkantorski/Horizon-OC/releases/latest/download/sys-clk-hoc.zip)
+### [⬇ sys-clk-hoc (latest)](https://github.com/ppkantorski/Horizon-OC/releases/latest/download/sys-clk-hoc.zip)
 
 ---
 
