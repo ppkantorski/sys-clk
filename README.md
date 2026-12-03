@@ -10,7 +10,7 @@
 
 **sys-clk Overlay** is the overlay for the [sys-clk](https://github.com/retronx-team/sys-clk) sysmodule on the Nintendo Switch, built on [libultrahand](https://github.com/ppkantorski/libultrahand). Open it from any game with [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) to set CPU, GPU and RAM clocks per game and per power state, live.
 
-It works with [official sys-clk](https://github.com/retronx-team/sys-clk), and unlocks extra features with **[sys-clk-hoc](https://github.com/ppkantorski/Horizon-OC/releases/latest)**, the sys-clk build for [Horizon OC](https://github.com/Horizon-OC/Horizon-OC).
+It works with [official sys-clk](https://github.com/retronx-team/sys-clk), but unlocks extra features with **[sys-clk-hoc](https://github.com/ppkantorski/Horizon-OC/releases/latest)**, the sys-clk build for [Horizon OC](https://github.com/Horizon-OC/Horizon-OC).
 
 <p align="center">
   <a href="https://github.com/ppkantorski/Horizon-OC/releases/latest/download/sys-clk-hoc.zip"><img alt="Download sys-clk-hoc" src="https://img.shields.io/badge/Download-sys--clk--hoc-2ea44f?style=for-the-badge&logo=github&logoColor=white"></a>
