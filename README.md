@@ -1,4 +1,4 @@
-# ☆ sys-clk-overlay
+# ☆ sys-clk overlay
 
 [![platform](https://img.shields.io/badge/platform-Switch-898c8c?logo=C++.svg)](https://gbatemp.net/forums/nintendo-switch.283/?prefix_id=44)
 [![language](https://img.shields.io/badge/language-C++-ba1632?logo=C++.svg)](https://github.com/topics/cpp)
@@ -8,7 +8,7 @@
 [![GitHub issues](https://img.shields.io/github/issues/ppkantorski/sys-clk?color=222222)](https://github.com/ppkantorski/sys-clk/issues)
 [![GitHub stars](https://img.shields.io/github/stars/ppkantorski/sys-clk)](https://github.com/ppkantorski/sys-clk/stargazers)
 
-**sys-clk-overlay** is the overlay for the sys-clk sysmodule on the Nintendo Switch, rebuilt on [libultrahand](https://github.com/ppkantorski/libultrahand). Open it from any game with [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) to set CPU, GPU and RAM clocks per game and per power state, live.
+**sys-clk overlay** is the overlay for the sys-clk sysmodule on the Nintendo Switch, rebuilt on [libultrahand](https://github.com/ppkantorski/libultrahand). Open it from any game with [Ultrahand](https://github.com/ppkantorski/Ultrahand-Overlay) to set CPU, GPU and RAM clocks per game and per power state, live.
 
 It works with the [official sys-clk](https://github.com/retronx-team/sys-clk), but unlocks extra features with **[sys-clk-hoc](https://github.com/ppkantorski/Horizon-OC/releases/latest)**, the sys-clk build for [Horizon OC](https://github.com/Horizon-OC/Horizon-OC).
 
@@ -50,7 +50,7 @@ HOC mode turns on by itself when sys-clk-hoc is running.
 
 1. Install [Ultrahand Overlay](https://github.com/ppkantorski/Ultrahand-Overlay/releases/latest) by extracting its `sdout.zip` to the root of your SD card.
 2. Extract the latest [`sys-clk-hoc.zip`](https://github.com/ppkantorski/Horizon-OC/releases/latest/download/sys-clk-hoc.zip) to the root of your SD card.
-3. Download `sys-clk-overlay.ovl` from the [latest release](https://github.com/ppkantorski/sys-clk/releases/latest) and put it in `/switch/.overlays/`.
+3. Download `sys-clk overlay.ovl` from the [latest release](https://github.com/ppkantorski/sys-clk/releases/latest) and put it in `/switch/.overlays/`.
 4. Reboot, then open sys-clk from Ultrahand.
 
 **Side-note:** sys-clk-hoc runs on its own. Pair it with `hoc.kip` from [Horizon OC](https://github.com/Horizon-OC/Horizon-OC/releases/latest) for RAM overclocking, undervolting and the voltage features.
@@ -158,7 +158,7 @@ sdmc:/
 │               └── boot2.flag          ← starts it at boot
 ├── switch/
 │   └── .overlays/
-│       └── sys-clk-overlay.ovl         ← sys-clk-overlay
+│       └── sys-clk overlay.ovl         ← sys-clk overlay
 └── config/
     └── sys-clk/
         ├── config.ini                  ← profiles and settings
@@ -197,7 +197,7 @@ export DEVKITPRO=/opt/devkitpro
 make
 ```
 
-The output is `out/sys-clk-overlay.ovl`.
+The output is `out/sys-clk overlay.ovl`.
 
 ---
 
@@ -211,12 +211,12 @@ Contributions are welcome. Open an [issue](https://github.com/ppkantorski/sys-cl
 
 - **[retronx-team](https://github.com/retronx-team)** ([p-sam](https://github.com/p-sam), [natinusala](https://github.com/natinusala), [m4xw](https://github.com/m4xw)): [sys-clk](https://github.com/retronx-team/sys-clk)
 - **[Horizon OC](https://github.com/Horizon-OC/Horizon-OC)** team: hoc-clk and `hoc.kip`
-- **[ppkantorski](https://github.com/ppkantorski)**: sys-clk-overlay on libultrahand, sys-clk-hoc
+- **[ppkantorski](https://github.com/ppkantorski)**: sys-clk overlay on libultrahand, sys-clk-hoc
 
 ---
 
 ## License
 
-**sys-clk-overlay** is licensed under the [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
+**sys-clk overlay** is licensed under the [GPLv2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
 
 The official sys-clk sources in `sysmodule/`, `manager/` and `common/` keep their [BEER-WARE License](LICENSE) (Revision 42).
